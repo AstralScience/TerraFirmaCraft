@@ -65,18 +65,6 @@ public enum ChooseBiomes implements RegionTask
             {
                 point.biome = randomSeededFrom(rngSeed, areaSeed, ISLAND_BIOMES);
             }
-            // Rift valleys need to fire before mountains to override them
-            else if (point.distanceToEdge < 3 && point.divergence > 0 && point.land())
-            {
-                if (point.distanceToOcean > 2)
-                {
-                    point.biome = randomSeededFrom(rngSeed, areaSeed, RIFT_VALLEY_BIOMES);
-                }
-                else
-                {
-                    point.biome = RIFT_VALLEY;
-                }
-            }
             // Don't want rivers cutting wide valleys through collisional mountains, rift valleys, or ice sheets
             else if (point.river() && point.distanceToEdge > 4 && point.temperature > -16f + 0.006f * point.rainfall)
             {
